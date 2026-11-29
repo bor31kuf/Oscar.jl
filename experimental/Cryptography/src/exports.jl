@@ -39,3 +39,16 @@ export uov_5_pkc
 export uov_5_pkc_skc
 export uov_all
 export verify
+
+
+
+
+export sign
+export verify
+export keygen
+export instantiate_rainbow
+export instantiate_oilvinegar
+export Rainbow
+export OilVinegar
+export instantiate_C_star
+export C_star
