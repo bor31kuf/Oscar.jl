@@ -60,6 +60,15 @@ function keygen(rainbow::Rainbow)
         b_Pk = vcat(b_Pk,bi)
         c_Pk = vcat(c_Pk,ci)
     end
+    #checking independency
+    while independency(A_Pk,b_Pk,c_Pk,rainbow.ov_layer[1]) == false 
+        for i=1:rainbow.u-1
+            Ai, bi, ci = ov_polynomials(rainbow.ov_layer[i])
+            A_Pk = vcat(A_Pk,Ai)
+            b_Pk = vcat(b_Pk,bi)
+            c_Pk = vcat(c_Pk,ci)
+        end
+    end 
     Key_priv = (S_1,s_1,S_2,s_2,A_Pk,b_Pk,c_Pk)
 
 

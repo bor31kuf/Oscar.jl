@@ -48,6 +48,7 @@ export verify
 export keygen
 export instantiate_rainbow
 export instantiate_oilvinegar
+export instantiate_balanced_oilvinegar
 export Rainbow
 export OilVinegar
 export instantiate_C_star
