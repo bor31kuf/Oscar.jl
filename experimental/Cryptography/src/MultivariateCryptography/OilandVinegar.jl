@@ -317,7 +317,7 @@ function sign(oilvinegar::OilVinegar, msg::Vector{UInt8}, Key_priv)
         a′_ = solve_layer(oilvinegar,A_Pk,b_Pk,c_Pk,a′,msg)
         if isnothing(a′_) == false
             
-            a′=vcat(a′,a′_,zeros(UInt8,oilvinegar.n-oilvinegar.v-oilvinegar.o))
+            a′=vcat(a′,a′_)
             break
         end 
     end

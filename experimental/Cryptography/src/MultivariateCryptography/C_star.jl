@@ -75,6 +75,8 @@ function keygen(c_star::C_Star)
     #Public Key
 
     pi_sum = vcat(0,[sum(pi[1:i]) for i=1:length(pi)])
+
+    
     #Writing the e_i as matrices
     
     A_p = [ zero_matrix(c_star.GF,c_star.n,c_star.n) for i=1:c_star.n]# matrix(c_star.GF,zeros(c_star.GF,c_star.n,c_star.n) for i=1:c_star.n)]
