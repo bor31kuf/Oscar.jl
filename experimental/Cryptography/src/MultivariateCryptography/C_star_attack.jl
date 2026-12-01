@@ -50,7 +50,6 @@ function C_Star_attack(c_star::C_Star,c::Vector{FqFieldElem},Key_pub)
     m0 = can_solve_with_solution(L,b;side=:right)[2]
     kerL  = kernel(L,side=:right)
     elems = collect(c_star.GF)
-    println(size(kerL))
     
     for tup in Iterators.product(ntuple(_ -> elems, size(kerL)[2])...)
         u = collect(tup)   
