@@ -7,8 +7,12 @@ struct C_Star
     alpha::FqFieldElem
 end
 
-function instantiate_C_star(n::Int,m::Int,Gf,alpha)
-    return C_Star(n,m,2^m,Gf,alpha)
+function instantiate_C_star(n::Int,GF,alpha)
+    @req n >=3 && n!= 4 "C_star requires n>=3 and n!=4, got $n" 
+    char = characteristic(GF)
+    @req char==2 "C_star requires field of characteristic 2, got $char"
+    m =degree(GF)
+    return C_Star(n,m,2^m,GF,alpha)
 end
 
 function keygen(c_star::C_Star)
@@ -69,14 +73,13 @@ function keygen(c_star::C_Star)
         push!(L_n_i,L)
         push!(beta_i,beta)
     end
-
     Key_priv = (S_1,s_1,S_2,s_2,pi,Theta,L_n_i,beta_i)
 
     #Public Key
 
     pi_sum = vcat(0,[sum(pi[1:i]) for i=1:length(pi)])
 
-    
+
     #Writing the e_i as matrices
     
     A_p = [ zero_matrix(c_star.GF,c_star.n,c_star.n) for i=1:c_star.n]# matrix(c_star.GF,zeros(c_star.GF,c_star.n,c_star.n) for i=1:c_star.n)]
@@ -107,7 +110,6 @@ function keygen(c_star::C_Star)
     b_p_ = [s_tAS[i] + transpose(S_tAs[i]) for i=1:c_star.n]
     c_p_ = [sAs[i][1,1] for i=1:c_star.n]
 
-     
     #Computation of S_2 ∘ P_
 
     A_p′ = []
@@ -134,7 +136,7 @@ function keygen(c_star::C_Star)
     return Key_priv,Key_pub
 end
 
-function decrypt(c_star::C_Star,c::Vector{},Key_priv)
+function decrypt(c_star::C_Star,c::Vector{FqFieldElem},Key_priv)
     S_1 = Key_priv[1]
     s_1 = Key_priv[2]
     S_2 = Key_priv[3]
@@ -181,12 +183,12 @@ function decrypt(c_star::C_Star,c::Vector{},Key_priv)
     return c7
 end
 
-function  encrypt(c_star::C_Star,msg,Key_pub)
+function  encrypt(c_star::C_Star,msg::Vector{FqFieldElem},Key_pub)
     A_p′ = Key_pub[1]
     b_p′ = Key_pub[2]
     c_p′ = Key_pub[3]
 
-    c = []
+    c = FqFieldElem[]
     for i = 1:c_star.n
         a = transpose(msg)*A_p′[i]*msg 
         b = b_p′[i]*msg

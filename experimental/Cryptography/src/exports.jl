@@ -52,4 +52,5 @@ export instantiate_balanced_oilvinegar
 export Rainbow
 export OilVinegar
 export instantiate_C_star
-export C_star
+export C_Star
+export C_Star_attack
