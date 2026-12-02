@@ -3,7 +3,7 @@ Patarins attack
 """
 function C_Star_attack(c_star::C_Star,c::Vector{FqFieldElem},Key_pub)
     #generating the plaintext-ciphertext pairs for the attack
-    k = (c_star.n+1)^2 +15
+    k = (c_star.n+1)^2
     x,y = plain_cipher_pairs(c_star,Key_pub,k)
     
     #Creating the coefficient matrix
@@ -21,36 +21,35 @@ function C_Star_attack(c_star::C_Star,c::Vector{FqFieldElem},Key_pub)
             M[l,i+c_star.n^2+c_star.n] = y[l][i]
         end 
     end
-    
     for l=1:k 
         M[l,c_star.n^2+2*c_star.n+1] = c_star.GF(1)
     end
 
     #solving for the coefficients
-    ker = transpose(kernel(M,side=:right))
+    kerM = transpose(kernel(M,side=:right))
+ 
 
-
-    L = zero_matrix(c_star.GF,size(ker)[1],c_star.n)
-    b = zero_matrix(c_star.GF,size(ker)[1],1)
-    for i=1:size(ker)[1]
+    L = zero_matrix(c_star.GF,size(kerM)[1],c_star.n)
+    b = zero_matrix(c_star.GF,size(kerM)[1],1)
+    for i=1:size(kerM)[1]
         b_ = c_star.GF(0)
         for j=1:c_star.n
             l_ = c_star.GF(0)
             for l=1:c_star.n                
-                l_+= ker[i,(j-1)*c_star.n + l]*c[l]
+                l_+= kerM[i,(j-1)*c_star.n + l]*c[l]
             end
-            b_+=ker[i,j+c_star.n^2+c_star.n]*c[j]
-            l_+= ker[i,j+c_star.n^2]
+            b_+=kerM[i,j+c_star.n^2+c_star.n]*c[j]
+            l_+= kerM[i,j+c_star.n^2]
             L[i,j] = l_
         end
-        b_+= ker[i,(c_star.n+1)^2]
+        b_+= kerM[i,(c_star.n+1)^2]
         b[i] = b_
     end
 
     m0 = can_solve_with_solution(L,b;side=:right)[2]
     kerL  = kernel(L,side=:right)
     elems = collect(c_star.GF)
-    
+
     for tup in Iterators.product(ntuple(_ -> elems, size(kerL)[2])...)
         u = collect(tup)   
         m = m0 + kerL * matrix(c_star.GF,size(kerL)[2],1, u)

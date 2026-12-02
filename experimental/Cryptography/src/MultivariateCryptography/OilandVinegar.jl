@@ -74,6 +74,7 @@ end
 
 
 
+#solves if possible c=xl
 function gauss_solve(oilvinegar::OilVinegar, l::Matrix{UInt8}, c::Vector{UInt8},h::Int)
     w = h + 1
     m = [zeros(UInt8, w) for _ in 1:h]
@@ -114,7 +115,7 @@ function gauss_solve(oilvinegar::OilVinegar, l::Matrix{UInt8}, c::Vector{UInt8},
     return [m[i][w] for i in 1:h]
 end
 
-function independency(A_Pk::Vector{Matrix{UInt8}},b_Pk::Vector{Matrix{UInt8}},c_Pk::Vector{UInt8},oilvinegar::OilVinegar)
+function independency(oilvinegar::OilVinegar,A_Pk::Vector{Matrix{UInt8}},b_Pk::Vector{Matrix{UInt8}},c_Pk::Vector{UInt8})
     n, m= size(A_Pk[1])
     m = length(A_Pk)
     A= zeros(UInt8,n*n+n+1,m)
@@ -242,7 +243,7 @@ function keygen(oilvinegar::OilVinegar)
     #The Oil and Vinegar polynomials
     A_Pk, b_Pk, c_Pk = ov_polynomials(oilvinegar)
     #checking linear independency
-    while independency(A_Pk,b_Pk,c_Pk,oilvinegar)== false 
+    while independency(oilvinegar,A_Pk,b_Pk,c_Pk)== false 
         A_Pk, b_Pk, c_Pk = ov_polynomials(oilvinegar)
     end 
 
